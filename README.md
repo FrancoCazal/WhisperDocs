@@ -38,6 +38,8 @@ See [`ARCHITECTURE.md`](ARCHITECTURE.md) for component diagrams, sequence flows,
   to write also adds, deletes and moves documents, after the user confirms a
   deletion or a move, and every write is in an audit log. Each tool calls the
   same service as its REST route.
+- **Voice** — [tino-voice](https://github.com/FrancoCazal/tino-voice) talks to the MCP server
+  in real time with Gemini Live: questions out loud, and notes added only after a spoken yes.
 - **MCP connector** — WhisperDocs as an MCP client, for ingestion: it reads an
   MCP server's resources into a collection and keeps them in step on later
   runs, re-embedding only what changed.
@@ -511,6 +513,17 @@ resource: added, updated, unchanged, skipped (a format WhisperDocs does not
 read, a text the collection already holds, too large) or failed.
 
 ---
+
+### Voice, through tino-voice
+
+[tino-voice](https://github.com/FrancoCazal/tino-voice) is a voice client for this server: you
+ask out loud, Gemini Live searches the documents through these tools and answers, naming the
+document it read. Adding a note as a document waits for your spoken yes or a click, through
+[writegate](https://github.com/FrancoCazal/writegate); deleting and moving are left out, and stay
+on the Documents page. Its [`examples/whisperdocs`](https://github.com/FrancoCazal/tino-voice/tree/main/examples/whisperdocs)
+starts this server inside the compose stack.
+
+![Adding a note by voice](https://raw.githubusercontent.com/FrancoCazal/tino-voice/main/docs/whisperdocs.png)
 
 ## Tracing
 
